@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shayari Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Mehboob Studio</p>
+        <h1>Shayari Generator</h1>
+        <p class="tagline">Create polished Hindi, Hinglish, and Urdu shayari shaped by your local poetry datasets.</p>
+      </div>
+      <div class="hero-actions">
+        <button class="history-toggle" type="button" id="historyToggle" aria-expanded="true" aria-controls="historyPanel">
+          History
+        </button>
+        <button class="history-toggle" type="button" id="logoutBtn">
+          Logout
+        </button>
+      </div>
+    </section>
+
+    <section class="insight-strip" aria-label="Generator stats">
+      <article>
+        <span>Languages</span>
+        <strong>3</strong>
+      </article>
+      <article>
+        <span>Local Seeds</span>
+        <strong>2+</strong>
+      </article>
+      <article>
+        <span>Style Weight</span>
+        <strong>10000</strong>
+      </article>
+    </section>
+
+    <div class="workspace">
+      <section class="composer" aria-labelledby="composerTitle">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Compose</p>
+            <h2 id="composerTitle">Create Shayari</h2>
+          </div>
+          <button class="ghost-button" type="button" id="resetBtn">Reset</button>
+        </div>
+
+        <div class="field-group">
+          <label>Mood</label>
+          <div class="mood-grid" id="moodGrid" role="group" aria-label="Select mood">
+            <button type="button" class="mood-chip active" data-mood="Sad">Sad</button>
+            <button type="button" class="mood-chip" data-mood="Romantic">Romantic</button>
+            <button type="button" class="mood-chip" data-mood="Happy">Happy</button>
+            <button type="button" class="mood-chip" data-mood="Motivational">Motivational</button>
+            <button type="button" class="mood-chip" data-mood="Nostalgic">Nostalgic</button>
+            <button type="button" class="mood-chip" data-mood="Angry">Angry</button>
+            <button type="button" class="mood-chip" data-mood="Heartbroken">Heartbroken</button>
+            <button type="button" class="mood-chip" data-mood="Friendship">Friendship</button>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="customMood">Or type your mood</label>
+            <input id="customMood" type="text" maxlength="60" placeholder="e.g., hopeful, lonely, peaceful">
+          </div>
+
+          <div class="field-group">
+            <label for="languageStyle">Language style</label>
+            <select id="languageStyle">
+              <option value="hindi">Hindi</option>
+              <option value="hinglish">Hinglish</option>
+              <option value="urdu">Urdu</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="label-row">
+            <label for="keywords">Keywords</label>
+            <span id="keywordCount">0 / 160</span>
+          </div>
+          <input id="keywords" type="text" maxlength="160" placeholder="tanhai, ishq, yaad">
+        </div>
+
+        <div class="actions">
+          <button class="primary-button" id="generateBtn" type="button">
+            <span class="button-label">Generate Shayari</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <p class="error-message" id="errorMessage" role="alert"></p>
+      </section>
+
+      <section class="result-card hidden" id="resultCard" aria-live="polite">
+        <p class="result-label" id="resultMood">Your Shayari</p>
+        <blockquote id="shayariText"></blockquote>
+        <div class="result-actions">
+          <button class="secondary-button" type="button" id="copyBtn">Copy to Clipboard</button>
+          <button class="secondary-button" type="button" id="speakBtn">Read Aloud</button>
+          <button class="secondary-button" type="button" id="downloadBtn">Download</button>
+          <button class="secondary-button" type="button" id="anotherBtn">Generate Another</button>
+        </div>
+        <p class="copy-status" id="copyStatus" aria-live="polite"></p>
+      </section>
+
+      <aside class="history-panel" id="historyPanel" aria-label="Generated shayari history">
+        <div class="history-header">
+          <h2>History</h2>
+          <span id="historyCount">0</span>
+        </div>
+        <div class="history-list" id="historyList">
+          <p class="empty-state">Generated shayaris will appear here.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-title">About</p>
+      <ul class="footer-details">
+        <li><span>Contact No.</span> 7976644018</li>
+        <li><span>Email</span> kartiksharma@gmail.com</li>
+        <li><span>Instagram</span> @Hiskartik</li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

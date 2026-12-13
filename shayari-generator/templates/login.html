@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In &middot; Shayari Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="auth-body">
+  <main class="auth-shell">
+    <section class="auth-card">
+      <p class="eyebrow">Mehboob Studio</p>
+      <h1 class="auth-title">Shayari Generator</h1>
+      <p class="tagline">Sign in to start composing shayari.</p>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" id="loginTabBtn" role="tab" aria-selected="true">Login</button>
+        <button type="button" class="auth-tab" id="signupTabBtn" role="tab" aria-selected="false">Create Profile</button>
+      </div>
+
+      <form id="loginForm" class="auth-form" autocomplete="off">
+        <div class="field-group">
+          <label for="loginUsername">Username</label>
+          <input id="loginUsername" type="text" required maxlength="50" placeholder="Username">
+        </div>
+        <div class="field-group">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" required maxlength="200" placeholder="Password">
+        </div>
+        <p class="error-message" id="loginError" role="alert"></p>
+        <button class="primary-button" type="submit">
+          <span class="button-label">Log In</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+      </form>
+
+      <form id="signupForm" class="auth-form hidden" autocomplete="off">
+        <div class="field-group">
+          <label for="signupUsername">Username</label>
+          <input id="signupUsername" type="text" required minlength="3" maxlength="50" placeholder="Choose a username">
+        </div>
+        <div class="field-group">
+          <label for="signupPassword">Password</label>
+          <input id="signupPassword" type="password" required minlength="4" maxlength="200" placeholder="Choose a password">
+        </div>
+        <div class="field-group">
+          <label for="signupContact">Contact number</label>
+          <input id="signupContact" type="text" required minlength="6" maxlength="50" placeholder="Your contact number">
+        </div>
+        <p class="error-message" id="signupError" role="alert"></p>
+        <button class="primary-button" type="submit">
+          <span class="button-label">Create Profile</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/static/js/auth.js"></script>
+</body>
+</html>
